@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced NeuCalendar</title>
+  <link rel="stylesheet" href="style1.css" />
+  <script defer src="script1.js"></script>
+</head>
+
+<body>
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="dot"></div>
+      <h2>NeuCalendar<span>.co</span></h2>
+    </div>
+
+    <div class="top-right">
+      <p class="welcome">Welcome, <span>Arkade.dev</span></p>
+      <div class="avatar">A</div>
+      <button class="icon-btn" title="Refresh" id="refreshBtn">⟳</button>
+      <button class="icon-btn" title="Exit">⎋</button>
+      <button class="icon-btn" title="Power">⏻</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="layout">
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside class="sidebar">
+
+      <!-- CLOCK CARD -->
+      <div class="clock-card neu-card">
+        <div class="moon-icon">🌙</div>
+        <h1 id="clock">--:--</h1>
+        <p id="dateText">Loading...</p>
+      </div>
+
+      <!-- EVENTS CARD -->
+      <div class="events-card neu-card">
+        <h3>Events</h3>
+        <p class="small" id="selectedDayText">Select a date</p>
+
+        <input type="text" id="searchEvent" placeholder="Search events..." class="search-input"/>
+
+        <div id="eventList"></div>
+
+        <div class="event-actions-bar">
+          <button class="add-btn" id="quickAddBtn">+ Add New Event</button>
+          <button class="add-btn export-btn" id="exportBtn">Export JSON</button>
+        </div>
+      </div>
+
+      <!-- TODO CARD -->
+      <div class="todo-card neu-card">
+        <h3>ToDo List</h3>
+        <p class="small" id="todoDateLabel">Select a date</p>
+
+        <div id="todoList"></div>
+
+        <button class="add-btn" id="addTaskBtn">+ Add New Task</button>
+      </div>
+
+    </aside>
+
+    <!-- ===== CALENDAR SECTION ===== -->
+    <section class="calendar-area">
+
+      <div class="calendar-top">
+
+        <button class="nav-btn" id="prevMonth">‹</button>
+        <button class="nav-btn" id="nextMonth">›</button>
+
+        <div class="dropdown select-box">
+          <select id="monthSelect"></select>
+        </div>
+
+        <div class="dropdown select-box">
+          <select id="yearSelect"></select>
+        </div>
+
+      </div>
+
+      <div class="calendar neu-card">
+        <div class="weekdays">
+          <div>SUN</div>
+          <div>MON</div>
+          <div>TUE</div>
+          <div>WED</div>
+          <div>THU</div>
+          <div>FRI</div>
+          <div>SAT</div>
+        </div>
+
+        <div class="days" id="daysGrid"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===== EVENT MODAL ===== -->
+  <div class="modal" id="eventModal">
+    <div class="modal-box">
+
+      <h2 id="modalTitle">Add Event</h2>
+      <p id="selectedDateText">Date: </p>
+
+      <input type="text" id="eventTitle" placeholder="Event title..." />
+      <input type="time" id="eventTime" />
+
+      <!-- EVENT TYPE -->
+      <select id="eventType">
+        <option value="event">📌 Event</option>
+        <option value="task">✅ Task</option>
+      </select>
+
+      <!-- CATEGORY -->
+      <select id="eventCategory">
+        <option value="work">💼 Work</option>
+        <option value="study">📚 Study</option>
+        <option value="personal">🏠 Personal</option>
+        <option value="important">🔥 Important</option>
+      </select>
+
+      <div class="modal-buttons">
+        <button class="modal-btn cancel" id="closeModal">Cancel</button>
+        <button class="modal-btn save" id="saveEvent">Save</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===== DELETE CONFIRM MODAL ===== -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-box">
+      <h2>Delete Item</h2>
+      <p>Are you sure you want to delete this?</p>
+
+      <div class="modal-buttons">
+        <button class="modal-btn cancel" id="cancelDelete">Cancel</button>
+        <button class="modal-btn save" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===== REMINDER POPUP ===== -->
+  <div class="reminder-popup" id="reminderPopup">
+    <h4 id="reminderTitle">Reminder</h4>
+    <p id="reminderTime">Time</p>
+    <button id="closeReminder">OK</button>
+  </div>
+
+</body>
+</html>
